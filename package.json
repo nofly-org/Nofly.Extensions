@@ -1,0 +1,140 @@
+{
+  "name": "shomra",
+  "displayName": "NoFly - AI Security",
+  "description": "Gate and fix AI artifacts (MCP servers, Skills, rules, hooks) and flag known-vulnerable AI models right in your editor. Works in VS Code and Cursor.",
+  "version": "0.3.4",
+  "publisher": "shomra",
+  "icon": "icon.png",
+  "license": "Apache-2.0",
+  "homepage": "https://shomra.ai",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nofly-org/Nofly.Extensions.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nofly-org/Nofly.Extensions/issues"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "AI",
+    "Linters",
+    "Testing"
+  ],
+  "keywords": [
+    "ai security",
+    "security",
+    "mcp",
+    "model context protocol",
+    "prompt injection",
+    "llm",
+    "sast",
+    "static analysis",
+    "secrets",
+    "vulnerability",
+    "supply chain",
+    "claude",
+    "cursor",
+    "copilot",
+    "ai agent",
+    "devsecops"
+  ],
+  "galleryBanner": {
+    "color": "#0e3a3d",
+    "theme": "dark"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "NoFly runs the local `nofly` CLI, so it only activates in trusted workspaces."
+    }
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "nofly.checkWorkspace",
+        "title": "Check Workspace",
+        "category": "NoFly"
+      },
+      {
+        "command": "nofly.checkFile",
+        "title": "Check This File",
+        "category": "NoFly"
+      },
+      {
+        "command": "nofly.checkModelsFile",
+        "title": "Check AI Models in This File",
+        "category": "NoFly"
+      },
+      {
+        "command": "nofly.hardenModelLoad",
+        "title": "Harden AI Model Load",
+        "category": "NoFly"
+      },
+      {
+        "command": "nofly.fixFile",
+        "title": "Fix This File (AI)",
+        "category": "NoFly"
+      },
+      {
+        "command": "nofly.explainFile",
+        "title": "Explain Findings (AI)",
+        "category": "NoFly"
+      },
+      {
+        "command": "nofly.installHook",
+        "title": "Install Runtime Firewall",
+        "category": "NoFly"
+      }
+    ],
+    "configuration": {
+      "title": "NoFly",
+      "properties": {
+        "nofly.executable": {
+          "type": "string",
+          "scope": "machine",
+          "default": "nofly",
+          "markdownDescription": "The `nofly` CLI command, or an absolute path. For a repo checkout point it at the script, e.g. `node /path/to/NoFly.Agent/nofly.mjs` - a value ending in `.mjs`/`.js` is run with Node automatically."
+        },
+        "nofly.checkOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run NoFly when you save an AI-artifact file (MCP config, Skill, rules, hook, …)."
+        },
+        "nofly.checkOnOpen": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run NoFly when you open OR switch to an AI-artifact file (not only on save)."
+        },
+        "nofly.checkModels": {
+          "type": "boolean",
+          "default": true,
+          "description": "Scan source files (Python, notebooks, JS/TS) for AI models you load and flag any that are known-vulnerable in the NoFly Model Index - squiggled on the model-load line, on save and open."
+        },
+        "nofly.checkWorkspaceOnStartup": {
+          "type": "boolean",
+          "default": false,
+          "description": "Scan the whole workspace once when the window opens. Off by default so large repos don't pay it on every launch."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run bundle:cli && npm run compile",
+    "bundle:cli": "node ./scripts/bundle-cli.mjs",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@nofly/agent": "^0.3.49",
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.75.0",
+    "typescript": "^5.4.5"
+  }
+}
