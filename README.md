@@ -5,6 +5,8 @@ rules files (`CLAUDE.md`, `.cursorrules`, …) - without leaving your editor. Th
 extension is a thin front-end over the `nofly` CLI (`NoFly.Agent/`):
 one engine, two faces.
 
+![NoFly in VS Code: a hidden instruction in CLAUDE.md and a known-malicious MCP server are flagged inline and listed in Problems](.github/assets/demo.gif)
+
 ## What it does
 
 - **Inline diagnostics.** On save (and on open) the artifact you're editing is
