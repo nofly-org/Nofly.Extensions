@@ -12,7 +12,7 @@ one engine, two faces.
 - **Inline diagnostics.** On save (and on open) the artifact you're editing is
   gated; findings show up as squiggles **on the exact offending line** with the
   rule and the fix. Runs **local-first**, so you get a verdict with no backend;
-  enroll (`nofly init`) to layer your org policy on top.
+  enroll (`nofly init`) in a [NoFly org](https://www.nofly.ai/?utm_source=github&utm_medium=readme&utm_campaign=nofly.extensions&utm_content=enroll) to layer your org policy on top.
 - **One-click fix.** A `NoFly: Fix this file (AI)` quick-fix (lightbulb) on any
   flagged artifact generates a minimal fix and applies it in place - clean undo,
   nothing committed or pushed.
@@ -46,7 +46,7 @@ node C:/Users/you/…/Dragox/NoFly.Agent/nofly.mjs
 ```
 
 (A value ending in `.mjs`/`.js` is run with Node automatically.) `Fix This File`
-additionally needs enrollment (`nofly init --key shm_live_…`), because the AI
+additionally needs enrollment in a [NoFly org](https://www.nofly.ai/?utm_source=github&utm_medium=readme&utm_campaign=nofly.extensions&utm_content=fix) (`nofly init --key shm_live_…`), because the AI
 fix is generated on the platform with your org key - no provider key ever sits
 on the dev machine.
 
