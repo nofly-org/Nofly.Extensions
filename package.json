@@ -6,7 +6,7 @@
   "publisher": "shomra",
   "icon": "icon.png",
   "license": "Apache-2.0",
-  "homepage": "https://shomra.ai",
+  "homepage": "https://www.nofly.ai/?utm_source=extension-marketplace&utm_medium=listing&utm_campaign=nofly.extensions",
   "repository": {
     "type": "git",
     "url": "https://github.com/nofly-org/Nofly.Extensions.git"
@@ -99,7 +99,7 @@
           "type": "string",
           "scope": "machine",
           "default": "nofly",
-          "markdownDescription": "The `nofly` CLI command, or an absolute path. For a repo checkout point it at the script, e.g. `node /path/to/NoFly.Agent/nofly.mjs` - a value ending in `.mjs`/`.js` is run with Node automatically."
+          "markdownDescription": "The `nofly` CLI command, or an absolute path. For a repo checkout point it at the script, e.g. `node /path/to/agent/nofly.mjs` in a checkout of nofly-org/agent - a value ending in `.mjs`/`.js` is run with Node automatically."
         },
         "nofly.checkOnSave": {
           "type": "boolean",
