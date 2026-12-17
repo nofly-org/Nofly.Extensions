@@ -2,7 +2,7 @@
 
 Gate and fix AI artifacts - MCP servers, Skills, slash commands, hooks, and
 rules files (`CLAUDE.md`, `.cursorrules`, …) - without leaving your editor. The
-extension is a thin front-end over the `nofly` CLI (`NoFly.Agent/`):
+extension is a thin front-end over the [`nofly` CLI](https://github.com/nofly-org/agent):
 one engine, two faces.
 
 ![NoFly in VS Code: a hidden instruction in CLAUDE.md and a known-malicious MCP server are flagged inline and listed in Problems](.github/assets/demo.gif)
@@ -42,11 +42,11 @@ and org-policy features light up. To pin a specific build instead, point
 **Settings → `nofly.executable`** at a script:
 
 ```
-node C:/Users/you/…/Dragox/NoFly.Agent/nofly.mjs
+node /path/to/agent/nofly.mjs
 ```
 
 (A value ending in `.mjs`/`.js` is run with Node automatically.) `Fix This File`
-additionally needs enrollment in a [NoFly org](https://www.nofly.ai/?utm_source=github&utm_medium=readme&utm_campaign=nofly.extensions&utm_content=fix) (`nofly init --key shm_live_…`), because the AI
+additionally needs enrollment in a [NoFly org](https://www.nofly.ai/?utm_source=github&utm_medium=readme&utm_campaign=nofly.extensions&utm_content=fix) (`nofly init --key nfy_live_…`), because the AI
 fix is generated on the platform with your org key - no provider key ever sits
 on the dev machine.
 
@@ -55,7 +55,7 @@ on the dev machine.
 ### From a `.vsix` (works in both VS Code and Cursor)
 
 ```bash
-cd Dragox.Extension
+cd Nofly.Extensions
 npm install
 npm run compile
 npx @vscode/vsce package        # → nofly-<version>.vsix (version from package.json)
